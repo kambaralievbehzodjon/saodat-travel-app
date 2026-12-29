@@ -39,7 +39,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-top {
@@ -70,6 +70,42 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.4;
+    }
+
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .route-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .route-card img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      display: block;
+      background: var(--card-2);
+    }
+
+    .route-label {
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
     }
 
     .card {
@@ -125,11 +161,12 @@
     .field label {
       display: block;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
     }
 
-    .input, .select {
+    .input {
       width: 100%;
       background: var(--bg);
       color: var(--text);
@@ -145,7 +182,6 @@
     }
 
     .swap-btn {
-      align-self: end;
       justify-self: end;
       margin-top: -4px;
       background: var(--card-2);
@@ -302,6 +338,25 @@
       </div>
       <div class="hero-sub" id="greeting">
         Yo‘nalish va tarifni tanlang — operatorimiz eng maqbul reysni yuboradi.
+      </div>
+    </div>
+
+    <div class="route-grid">
+      <div class="route-card" data-route="Toshkent|Istanbul">
+        <img src="assets/tashkent.jpg?v=5" alt="Toshkent — Istanbul" loading="lazy" onerror="this.style.display='none'">
+        <div class="route-label">Toshkent ↔ Istanbul</div>
+      </div>
+      <div class="route-card" data-route="Toshkent|Seul (Incheon)">
+        <img src="assets/seoul.jpg?v=5" alt="Toshkent — Seul" loading="lazy" onerror="this.style.display='none'">
+        <div class="route-label">Toshkent ↔ Seul</div>
+      </div>
+      <div class="route-card" data-route="Toshkent|Dubay">
+        <img src="assets/dubai.jpg?v=5" alt="Toshkent — Dubay" loading="lazy" onerror="this.style.display='none'">
+        <div class="route-label">Toshkent ↔ Dubay</div>
+      </div>
+      <div class="route-card" data-route="Istanbul|Toshkent">
+        <img src="assets/istanbul.jpg?v=5" alt="Istanbul — Toshkent" loading="lazy" onerror="this.style.display='none'">
+        <div class="route-label">Istanbul → Toshkent</div>
       </div>
     </div>
 
@@ -462,6 +517,17 @@
       document.getElementById("miniMeta").textContent = `${state.tariff.split(" ")[0]} · ${total} yo‘lovchi`;
     }
 
+    function setRoute(routeStr) {
+      const [o, d] = routeStr.split("|");
+      originEl.value = o;
+      destEl.value = d;
+      updateSummary();
+    }
+
+    document.querySelectorAll(".route-card, .chip").forEach((el) => {
+      el.addEventListener("click", () => setRoute(el.dataset.route));
+    });
+
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
@@ -476,15 +542,6 @@
       originEl.value = destEl.value;
       destEl.value = tmp;
       updateSummary();
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const [o, d] = chip.dataset.route.split("|");
-        originEl.value = o;
-        destEl.value = d;
-        updateSummary();
-      });
     });
 
     document.querySelectorAll(".tariff").forEach((card) => {
