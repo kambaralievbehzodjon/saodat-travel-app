@@ -39,7 +39,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .hero-top {
@@ -70,42 +70,6 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.4;
-    }
-
-    .route-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .route-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .route-card:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-
-    .route-card img {
-      width: 100%;
-      height: 82px;
-      object-fit: cover;
-      display: block;
-      background: var(--card-2);
-    }
-
-    .route-label {
-      padding: 7px 9px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.25;
     }
 
     .card {
@@ -161,12 +125,11 @@
     .field label {
       display: block;
       font-size: 12px;
-      font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
     }
 
-    .input {
+    .input, .select {
       width: 100%;
       background: var(--bg);
       color: var(--text);
@@ -182,6 +145,7 @@
     }
 
     .swap-btn {
+      align-self: end;
       justify-self: end;
       margin-top: -4px;
       background: var(--card-2);
@@ -327,6 +291,41 @@
       cursor: pointer;
       white-space: nowrap;
     }
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.route-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 96px;
+  background: linear-gradient(135deg, #102a43, #243b53);
+  cursor: pointer;
+}
+.route-card img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  display: block;
+}
+.route-card::after {
+  content: "";
+  position: inset 0;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+.route-label {
+  position: relative;
+  z-index: 1;
+  margin-top: -42px;
+  padding: 0 10px 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}    
   </style>
 </head>
 <body>
@@ -340,45 +339,24 @@
         Yo‘nalish va tarifni tanlang — operatorimiz eng maqbul reysni yuboradi.
       </div>
     </div>
-
-    <div class="route-grid">
-      <div class="route-card" data-route="Toshkent|Istanbul">
-        <img src="assets/tashkent.jpg?v=5" alt="Toshkent — Istanbul" loading="lazy" onerror="this.style.display='none'">
-        <div class="route-label">Toshkent ↔ Istanbul</div>
-      </div>
-      <div class="route-card" data-route="Toshkent|Seul (Incheon)">
-        <img src="assets/seoul.jpg?v=5" alt="Toshkent — Seul" loading="lazy" onerror="this.style.display='none'">
-        <div class="route-label">Toshkent ↔ Seul</div>
-      </div>
-      <div class="route-card" data-route="Toshkent|Dubay">
-        <img src="assets/dubai.jpg?v=5" alt="Toshkent — Dubay" loading="lazy" onerror="this.style.display='none'">
-        <div class="route-label">Toshkent ↔ Dubay</div>
-      </div>
-      <div class="route-card" data-route="Istanbul|Toshkent">
-        <img src="assets/istanbul.jpg?v=5" alt="Istanbul — Toshkent" loading="lazy" onerror="this.style.display='none'">
-        <div class="route-label">Istanbul → Toshkent</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="section-title">Safar turi va yo‘nalish</div>
-      <div class="segmented">
-        <button type="button" class="seg-btn active" data-trip="Bir tomonga">Bir tomonga</button>
-        <button type="button" class="seg-btn" data-trip="Borib-kelish">Borib-kelish</button>
-      </div>
-
-      <div class="route-box">
-        <div class="field">
-          <label for="origin">Qayerdan</label>
-          <input id="origin" class="input" type="text" value="Toshkent" placeholder="Masalan: Toshkent" />
-        </div>
-        <button type="button" class="swap-btn" id="swapBtn">⇅ Almashtirish</button>
-        <div class="field">
-          <label for="destination">Qayerga</label>
-          <input id="destination" class="input" type="text" placeholder="Masalan: Seul (Incheon)" />
-        </div>
-      </div>
-
+<div class="route-grid">
+  <div class="route-card" data-route="TAS-IST">
+    <img src="assets/tashkent.jpg" alt="Toshkent" loading="lazy" onerror="this.style.display='none'">
+    <div class="route-label">Toshkent ↔ Istanbul (TAS–IST)</div>
+  </div>
+  <div class="route-card" data-route="TAS-ICN">
+    <img src="assets/seoul.jpg" alt="Seul" loading="lazy" onerror="this.style.display='none'">
+    <div class="route-label">Toshkent ↔ Seul (TAS–ICN)</div>
+  </div>
+  <div class="route-card" data-route="TAS-DXB">
+    <img src="assets/dubai.jpg" alt="Dubay" loading="lazy" onerror="this.style.display='none'">
+    <div class="route-label">Toshkent ↔ Dubay (TAS–DXB)</div>
+  </div>
+  <div class="route-card" data-route="IST-TAS">
+    <img src="assets/istanbul.jpg" alt="Istanbul" loading="lazy" onerror="this.style.display='none'">
+    <div class="route-label">Istanbul → Toshkent (IST–TAS)</div>
+  </div>
+</div>
       <div class="chips">
         <button type="button" class="chip" data-route="Toshkent|Seul (Incheon)">Toshkent → Seul</button>
         <button type="button" class="chip" data-route="Toshkent|Istanbul">Toshkent → Istanbul</button>
@@ -517,17 +495,6 @@
       document.getElementById("miniMeta").textContent = `${state.tariff.split(" ")[0]} · ${total} yo‘lovchi`;
     }
 
-    function setRoute(routeStr) {
-      const [o, d] = routeStr.split("|");
-      originEl.value = o;
-      destEl.value = d;
-      updateSummary();
-    }
-
-    document.querySelectorAll(".route-card, .chip").forEach((el) => {
-      el.addEventListener("click", () => setRoute(el.dataset.route));
-    });
-
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
@@ -542,6 +509,15 @@
       originEl.value = destEl.value;
       destEl.value = tmp;
       updateSummary();
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const [o, d] = chip.dataset.route.split("|");
+        originEl.value = o;
+        destEl.value = d;
+        updateSummary();
+      });
     });
 
     document.querySelectorAll(".tariff").forEach((card) => {
@@ -620,3 +596,55 @@
   </script>
 </body>
 </html>
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  const TP_MARKER = "YOUR_MARKER_HERE"; // 676454
+
+  function getFormPayload() {
+    return {
+      origin: document.getElementById("origin").value.trim(),
+      destination: document.getElementById("destination").value.trim(),
+      date: document.getElementById("date").value.trim(),
+      trip_type: document.getElementById("trip_type").value,
+      tariff: document.getElementById("tariff").value,
+      passengers: document.getElementById("passengers").value,
+      phone: document.getElementById("phone").value.trim()
+    };
+  }
+
+  function buildAviasalesUrl(data) {
+    const firstDate = (data.date || "").split("➔")[0].trim();
+    const parts = firstDate.split("-");
+    const ddmm = parts.length === 3 ? `${parts[2]}${parts[1]}` : "";
+    const orig = (data.origin || "TAS").slice(0, 3).toUpperCase();
+    const dest = (data.destination || "IST").slice(0, 3).toUpperCase();
+    const userId = tg.initDataUnsafe?.user?.id || "guest";
+
+    const url = new URL(`https://www.aviasales.com/search/${orig}${ddmm}${dest}1`);
+    if (TP_MARKER && TP_MARKER !== "YOUR_MARKER_HERE") {
+      url.searchParams.set("marker", TP_MARKER);
+    }
+    url.searchParams.set("sub_id", `miniapp_${userId}`);
+    return url.toString();
+  }
+
+  // 1-tugma: O‘zim narx ko‘raman (Mini App yopilmaydi, adminga xabar bormaydi)
+  document.getElementById("btn-online-prices").addEventListener("click", () => {
+    const data = getFormPayload();
+    const url = buildAviasalesUrl(data);
+    tg.openLink(url);
+  });
+
+  // 2-tugma: Operator bilan bron (web_app_data -> bot_v3.py)
+  document.getElementById("btn-operator").addEventListener("click", () => {
+    const data = getFormPayload();
+    if (!data.phone) {
+      tg.showAlert("Iltimos, telefon raqamingizni kiriting.");
+      return;
+    }
+    tg.sendData(JSON.stringify(data));
+  });
+</script>
