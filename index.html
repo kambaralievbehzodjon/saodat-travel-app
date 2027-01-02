@@ -639,55 +639,77 @@ updateSummary();
         if (destEl) destEl.value = btn.dataset.dest;
       });
     });
+function getFormPayload() {
+      const originVal = document.getElementById("origin")?.value?.trim() || "TAS";
+      const destVal = document.getElementById("destination")?.value?.trim() || "IST";
+      const dateVal = document.getElementById("date")?.value || "";
+      const returnDateVal = document.getElementById("returnDate")?.value || "";
+      const phoneVal = document.getElementById("phone")?.value?.trim() || "";
+
+      return {
+        action: "operator_booking",
+        origin: originVal,
+        destination: destVal,
+        date: returnDateVal ? `${dateVal} ➔ ${returnDateVal}` : dateVal,
+        returnDate: returnDateVal,
+        tripType: typeof state !== "undefined" ? state.tripType : "Bir tomonga",
+        tariff: typeof state !== "undefined" ? state.tariff : "Ekonom (Bagajli)",
+        adults: typeof state !== "undefined" ? state.adults : 1,
+        children: typeof state !== "undefined" ? state.children : 0,
+        infants: typeof state !== "undefined" ? state.infants : 0,
+        phone: phoneVal
+      };
+    }
+
+    function buildAviasalesUrl(data) {
+      const firstDate = (data.date || "").split("➔")[0].trim();
+      const parts = firstDate.split("-");
+      const ddmm = parts.length === 3 ? `${parts[2]}${parts[1]}` : "";
+      const orig = (data.origin || "TAS").slice(0, 3).toUpperCase();
+      const dest = (data.destination || "IST").slice(0, 3).toUpperCase();
+      const userId = window.tg?.initDataUnsafe?.user?.id || "guest";
+
+      const url = new URL(`https://www.aviasales.com/search/${orig}${ddmm}${dest}1`);
+      if (typeof TP_MARKER !== "undefined" && TP_MARKER && TP_MARKER !== "676454") {
+        url.searchParams.set("marker", TP_MARKER);
+      }
+      url.searchParams.set("sub_id", `miniapp_${userId}`);
+      return url.toString();
+    }
+
+    const btnOnline = document.getElementById("btn-online-prices");
+    const btnOperator = document.getElementById("btn-operator");
+
+    if (btnOnline) {
+      btnOnline.addEventListener("click", () => {
+        const data = getFormPayload();
+        const url = buildAviasalesUrl(data);
+        if (window.Telegram?.WebApp?.openLink) {
+          window.Telegram.WebApp.openLink(url);
+        } else {
+          window.open(url, "_blank");
+        }
+      });
+    }
+
+    if (btnOperator) {
+      btnOperator.addEventListener("click", () => {
+        const data = getFormPayload();
+        if (!data.phone) {
+          if (window.Telegram?.WebApp?.showAlert) {
+            window.Telegram.WebApp.showAlert("Iltimos, telefon raqamingizni kiriting.");
+          } else {
+            alert("Iltimos, telefon raqamingizni kiriting.");
+          }
+          return;
+        }
+        if (window.Telegram?.WebApp?.sendData) {
+          window.Telegram.WebApp.sendData(JSON.stringify(data));
+        } else {
+          alert("Telegram WebApp ichida oching: " + JSON.stringify(data));
+        }
+      });
+    }
   </script>
 </body>
 </html>
-
-    // qolgan getFormPayload, buildAviasalesUrl va tugma listenerlari shu yerda
-  </script>
-</body>
-
-  function buildAviasalesUrl(data) {
-    const firstDate = (data.date || "").split("➔")[0].trim();
-    const parts = firstDate.split("-");
-    const ddmm = parts.length === 3 ? `${parts[2]}${parts[1]}` : "";
-    const orig = (data.origin || "TAS").slice(0, 3).toUpperCase();
-    const dest = (data.destination || "IST").slice(0, 3).toUpperCase();
-    const userId = tg.initDataUnsafe?.user?.id || "guest";
-
-    const url = new URL(`https://www.aviasales.com/search/${orig}${ddmm}${dest}1`);
-    if (TP_MARKER && TP_MARKER !== "676454") {
-      url.searchParams.set("marker", TP_MARKER);
-    }
-    url.searchParams.set("sub_id", `miniapp_${userId}`);
-    return url.toString();
-  }
-const btnOnline = document.getElementById("btn-online-prices");
-const btnOperator = document.getElementById("btn-operator");
-
-if (btnOnline) {
-  btnOnline.addEventListener("click", () => {
-    const data = getFormPayload();
-    const url = buildAviasalesUrl(data);
-    if (window.Telegram?.WebApp?.openLink) {
-      tg.openLink(url);
-    } else {
-      window.open(url, "_blank");
-    }
-  });
-}
-
-if (btnOperator) {
-  btnOperator.addEventListener("click", () => {
-    const data = getFormPayload();
-    if (!data.phone) {
-      if (window.Telegram?.WebApp?.showAlert) {
-        tg.showAlert("Iltimos, telefon raqamingizni kiriting.");
-      } else {
-        alert("Iltimos, telefon raqamingizni kiriting.");
-      }
-      return;
-    }
-    tg.sendData(JSON.stringify(data));
-  });
-}
