@@ -601,7 +601,7 @@
   tg.ready();
   tg.expand();
 
-  const TP_MARKER = "676454"; // 676454
+  const TP_MARKER = "YOUR_MARKER_HERE"; // 676454
 
   function getFormPayload() {
     return {
@@ -624,27 +624,38 @@
     const userId = tg.initDataUnsafe?.user?.id || "guest";
 
     const url = new URL(`https://www.aviasales.com/search/${orig}${ddmm}${dest}1`);
-    if (TP_MARKER && TP_MARKER !== "YOUR_MARKER_HERE") {
+    if (TP_MARKER && TP_MARKER !== "676454") {
       url.searchParams.set("marker", TP_MARKER);
     }
     url.searchParams.set("sub_id", `miniapp_${userId}`);
     return url.toString();
   }
+const btnOnline = document.getElementById("btn-online-prices");
+const btnOperator = document.getElementById("btn-operator");
 
-  // 1-tugma: O‘zim narx ko‘raman (Mini App yopilmaydi, adminga xabar bormaydi)
-  document.getElementById("btn-online-prices").addEventListener("click", () => {
+if (btnOnline) {
+  btnOnline.addEventListener("click", () => {
     const data = getFormPayload();
     const url = buildAviasalesUrl(data);
-    tg.openLink(url);
+    if (window.Telegram?.WebApp?.openLink) {
+      tg.openLink(url);
+    } else {
+      window.open(url, "_blank");
+    }
   });
+}
 
-  // 2-tugma: Operator bilan bron (web_app_data -> bot_v3.py)
-  document.getElementById("btn-operator").addEventListener("click", () => {
+if (btnOperator) {
+  btnOperator.addEventListener("click", () => {
     const data = getFormPayload();
     if (!data.phone) {
-      tg.showAlert("Iltimos, telefon raqamingizni kiriting.");
+      if (window.Telegram?.WebApp?.showAlert) {
+        tg.showAlert("Iltimos, telefon raqamingizni kiriting.");
+      } else {
+        alert("Iltimos, telefon raqamingizni kiriting.");
+      }
       return;
     }
     tg.sendData(JSON.stringify(data));
   });
-</script>
+}
