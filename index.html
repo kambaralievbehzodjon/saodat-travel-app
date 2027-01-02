@@ -1,3 +1,9 @@
+<div class="routes" id="route-presets">
+  <button type="button" class="route-btn" data-origin="TAS" data-dest="IST">TAS → IST</button>
+  <button type="button" class="route-btn" data-origin="TAS" data-dest="ICN">TAS → ICN</button>
+  <button type="button" class="route-btn" data-origin="TAS" data-dest="DXB">TAS → DXB</button>
+  <button type="button" class="route-btn" data-origin="TAS" data-dest="FRA">TAS → FRA</button>
+</div>
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -446,17 +452,22 @@
     </div>
   </div>
 
-  <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe?.user;
-      if (user?.first_name) {
-        document.getElementById("greeting").textContent =
-          `Xush kelibsiz, ${user.first_name}! Yo‘nalish va tarifni tanlang.`;
-      }
+<script>
+  const tg = window.Telegram?.WebApp;
+  window.tg = tg;
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+    const greetingEl = document.getElementById("greeting");
+
+    if (user?.first_name && greetingEl) {
+      greetingEl.textContent = `Xush kelibsiz, ${user.first_name}! Yo‘nalish va tarifni tanlang.`;
     }
+  }
+</script>
 
     const state = {
       tripType: "Bir tomonga",
@@ -592,28 +603,31 @@
       }
     });
 
-    updateSummary();
+updateSummary();
+  </script>
+  <script>
+    const TP_MARKER = "676454";
+
+    if (typeof tg !== "undefined" && tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    document.querySelectorAll(".route-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const originEl = document.getElementById("origin");
+        const destEl = document.getElementById("destination");
+        if (originEl) originEl.value = btn.dataset.origin;
+        if (destEl) destEl.value = btn.dataset.dest;
+      });
+    });
   </script>
 </body>
 </html>
-<script>
-  const tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
 
-  const TP_MARKER = "YOUR_MARKER_HERE"; // 676454
-
-  function getFormPayload() {
-    return {
-      origin: document.getElementById("origin").value.trim(),
-      destination: document.getElementById("destination").value.trim(),
-      date: document.getElementById("date").value.trim(),
-      trip_type: document.getElementById("trip_type").value,
-      tariff: document.getElementById("tariff").value,
-      passengers: document.getElementById("passengers").value,
-      phone: document.getElementById("phone").value.trim()
-    };
-  }
+    // qolgan getFormPayload, buildAviasalesUrl va tugma listenerlari shu yerda
+  </script>
+</body>
 
   function buildAviasalesUrl(data) {
     const firstDate = (data.date || "").split("➔")[0].trim();
