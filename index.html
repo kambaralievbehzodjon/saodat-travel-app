@@ -1,15 +1,9 @@
-<div class="routes" id="route-presets">
-  <button type="button" class="route-btn" data-origin="TAS" data-dest="IST">TAS → IST</button>
-  <button type="button" class="route-btn" data-origin="TAS" data-dest="ICN">TAS → ICN</button>
-  <button type="button" class="route-btn" data-origin="TAS" data-dest="DXB">TAS → DXB</button>
-  <button type="button" class="route-btn" data-origin="TAS" data-dest="FRA">TAS → FRA</button>
-</div>
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Saodat Travel — Aviachipta</title>
+  <title>Saodat Travel – Aviachipta</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -29,53 +23,52 @@
 
     body {
       margin: 0;
+      padding: 14px 14px 116px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 14px 14px 96px;
     }
 
     .app {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .hero {
-      background: linear-gradient(135deg, #0f294a 0%, #131f38 65%, #1a2d52 100%);
+      background: linear-gradient(135deg, #13223d 0%, #0d172a 100%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      padding: 14px;
     }
 
     .hero-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
     .brand {
       font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .badge {
-      font-size: 11px;
-      padding: 4px 9px;
+      font-size: 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      white-space: nowrap;
     }
 
     .hero-sub {
       margin-top: 6px;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.4;
     }
 
     .card {
@@ -83,85 +76,72 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      margin-bottom: 12px;
     }
 
     .section-title {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
-    .segmented {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
     }
 
-    .seg-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: var(--card-2);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .route-box {
-      position: relative;
-      display: grid;
-      gap: 8px;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .field label {
-      display: block;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 5px;
     }
 
-    .input, .select {
+    .input {
       width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
+      padding: 10px 12px;
       border-radius: 12px;
-      padding: 11px 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
       font-size: 14px;
       outline: none;
     }
 
-    .input:focus {
+    .route-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .route-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card-2);
+      cursor: pointer;
+    }
+
+    .route-card.active {
       border-color: var(--accent);
     }
 
-    .swap-btn {
-      align-self: end;
-      justify-self: end;
-      margin-top: -4px;
-      background: var(--card-2);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
+    .route-card img {
+      width: 100%;
+      height: 68px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .route-label {
+      padding: 7px 9px;
       font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
     }
 
     .chips {
@@ -172,19 +152,35 @@
     }
 
     .chip {
-      font-size: 12px;
       padding: 6px 10px;
       border-radius: 999px;
-      background: var(--bg);
       border: 1px solid var(--border);
+      background: var(--card-2);
       color: var(--text);
+      font-size: 12px;
       cursor: pointer;
     }
 
-    .grid-2 {
+    .seg-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .tariffs {
@@ -195,17 +191,17 @@
 
     .tariff {
       text-align: left;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
       color: var(--text);
       cursor: pointer;
     }
 
     .tariff.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .tariff-name {
@@ -221,9 +217,10 @@
 
     .stepper-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       padding: 6px 0;
+      font-size: 14px;
     }
 
     .stepper-controls {
@@ -235,25 +232,25 @@
     .step-btn {
       width: 32px;
       height: 32px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
     }
 
     .step-val {
-      min-width: 20px;
+      min-width: 18px;
       text-align: center;
       font-weight: 700;
     }
 
     .error {
+      margin-top: 8px;
+      font-size: 13px;
       color: var(--err);
-      font-size: 12px;
-      margin-top: 6px;
-      min-height: 16px;
+      min-height: 18px;
     }
 
     .sticky-bar {
@@ -261,78 +258,54 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(11, 18, 32, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 18, 32, 0.96);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
+      backdrop-filter: blur(8px);
     }
 
     .sticky-inner {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .summary-mini {
-      font-size: 12px;
-      line-height: 1.3;
-    }
-
-    .summary-mini strong {
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 13px;
     }
 
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
     .submit-btn {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #061220;
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 18px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
     }
-.route-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-.route-card {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  min-height: 96px;
-  background: linear-gradient(135deg, #102a43, #243b53);
-  cursor: pointer;
-}
-.route-card img {
-  width: 100%;
-  height: 96px;
-  object-fit: cover;
-  display: block;
-}
-.route-card::after {
-  content: "";
-  position: inset 0;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
-}
-.route-label {
-  position: relative;
-  z-index: 1;
-  margin-top: -42px;
-  padding: 0 10px 10px;
-  color: #fff;
-  font-weight: 600;
-  font-size: 13px;
-}    
-</style>
+  </style>
 </head>
 <body>
   <div class="app">
@@ -349,19 +322,25 @@
     <div class="card">
       <div class="section-title">Yo‘nalish</div>
 
-      <div class="grid-2" style="margin-bottom:10px;">
+      <div class="seg-row">
+        <button type="button" class="seg-btn active" data-trip="Bir tomonga">Bir tomonga</button>
+        <button type="button" class="seg-btn" data-trip="Borib-kelish">Borib-kelish</button>
+        <button type="button" class="seg-btn" id="swapBtn" title="Almashtirish">⇄</button>
+      </div>
+
+      <div class="grid-2">
         <div class="field">
           <label for="origin">Qayerdan</label>
-          <input id="origin" class="input" type="text" placeholder="TAS" value="TAS" />
+          <input id="origin" class="input" type="text" value="TAS" />
         </div>
         <div class="field">
           <label for="destination">Qayerga</label>
-          <input id="destination" class="input" type="text" placeholder="IST" value="IST" />
+          <input id="destination" class="input" type="text" value="IST" />
         </div>
       </div>
 
       <div class="route-grid">
-        <div class="route-card" data-route="TAS-IST">
+        <div class="route-card active" data-route="TAS-IST">
           <img src="assets/tashkent.jpg" alt="Toshkent" loading="lazy" onerror="this.style.display='none'">
           <div class="route-label">Toshkent ↔ Istanbul (TAS–IST)</div>
         </div>
@@ -379,7 +358,7 @@
         </div>
       </div>
 
-      <div class="chips" style="margin-top:10px;">
+      <div class="chips">
         <button type="button" class="chip" data-route="TAS-ICN">Toshkent → Seul</button>
         <button type="button" class="chip" data-route="TAS-IST">Toshkent → Istanbul</button>
         <button type="button" class="chip" data-route="TAS-DXB">Toshkent → Dubay</button>
@@ -459,40 +438,38 @@
   </div>
 
   <div class="sticky-bar">
-    <div class="sticky-inner" style="flex-direction:column; gap:8px;">
-      <div class="summary-mini" style="width:100%;">
+    <div class="sticky-inner">
+      <div class="summary-mini">
         <strong id="miniRoute">TAS → IST</strong>
         <span id="miniMeta">Ekonom · 1 yo‘lovchi</span>
       </div>
-      <div style="display:flex; gap:8px; width:100%;">
-        <button type="button" class="submit-btn" id="btn-online-prices" style="flex:1;">O‘zim narx ko‘raman</button>
-        <button type="button" class="submit-btn" id="btn-operator" style="flex:1;">Operator bilan bron</button>
+      <div class="btn-row">
+        <button type="button" class="submit-btn btn-secondary" id="btn-online-prices">O‘zim narx ko‘raman</button>
+        <button type="button" class="submit-btn btn-primary" id="btn-operator">Operator bilan bron</button>
       </div>
     </div>
   </div>
 
-<script>
-  const tg = window.Telegram?.WebApp;
-  window.tg = tg;
+  <script>
+    const TP_MARKER = "676454";
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
-  if (tg) {
-    tg.ready();
-    tg.expand();
-
-    const user = tg.initDataUnsafe?.user;
-    const greetingEl = document.getElementById("greeting");
-
-    if (user?.first_name && greetingEl) {
-      greetingEl.textContent = `Xush kelibsiz, ${user.first_name}! Yo‘nalish va tarifni tanlang.`;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const firstName = tg.initDataUnsafe?.user?.first_name;
+      const greetingEl = document.getElementById("greeting");
+      if (firstName && greetingEl) {
+        greetingEl.textContent = `Xush kelibsiz, ${firstName}! Yo‘nalish va tarifni tanlang.`;
+      }
     }
-  }
-</script>
+
     const state = {
       tripType: "Bir tomonga",
       tariff: "Ekonom (Bagajli)",
       adults: 1,
       children: 0,
-      infants: 0,
+      infants: 0
     };
 
     const originEl = document.getElementById("origin");
@@ -504,56 +481,69 @@
     const errorBox = document.getElementById("errorBox");
 
     const today = new Date().toISOString().split("T")[0];
-    dateEl.min = today;
-    dateEl.value = today;
-    returnEl.min = today;
-
-    function formatPassengers() {
-      const parts = [];
-      if (state.adults) parts.push(`${state.adults} katta`);
-      if (state.children) parts.push(`${state.children} bola`);
-      if (state.infants) parts.push(`${state.infants} chaqaloq`);
-      return parts.join(", ") || "1 katta";
+    if (dateEl) {
+      dateEl.min = today;
+      dateEl.value = today;
+    }
+    if (returnEl) {
+      returnEl.min = today;
     }
 
     function updateSummary() {
-      const o = originEl.value.trim() || "?";
-      const d = destEl.value.trim() || "?";
-      document.getElementById("miniRoute").textContent = `${o} → ${d}`;
+      const o = (originEl?.value || "TAS").trim().toUpperCase() || "?";
+      const d = (destEl?.value || "IST").trim().toUpperCase() || "?";
       const total = state.adults + state.children + state.infants;
-      document.getElementById("miniMeta").textContent = `${state.tariff.split(" ")[0]} · ${total} yo‘lovchi`;
+      const miniRoute = document.getElementById("miniRoute");
+      const miniMeta = document.getElementById("miniMeta");
+      if (miniRoute) miniRoute.textContent = `${o} → ${d}`;
+      if (miniMeta) miniMeta.textContent = `${state.tariff.split(" ")[0]} · ${total} yo‘lovchi`;
     }
 
-    document.querySelectorAll(".seg-btn").forEach((btn) => {
+    document.querySelectorAll(".seg-btn[data-trip]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".seg-btn[data-trip]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.tripType = btn.dataset.trip;
-        returnWrap.style.display = state.tripType === "Borib-kelish" ? "block" : "none";
+        if (returnWrap) {
+          returnWrap.style.display = state.tripType === "Borib-kelish" ? "flex" : "none";
+        }
       });
     });
 
-    document.getElementById("swapBtn").addEventListener("click", () => {
+    document.getElementById("swapBtn")?.addEventListener("click", () => {
+      if (!originEl || !destEl) return;
       const tmp = originEl.value;
       originEl.value = destEl.value;
       destEl.value = tmp;
       updateSummary();
     });
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const [o, d] = chip.dataset.route.split("|");
-        originEl.value = o;
-        destEl.value = d;
-        updateSummary();
+    function applyRoute(routeStr) {
+      const [o, d] = (routeStr || "").split("-");
+      if (o && originEl) originEl.value = o.trim().toUpperCase();
+      if (d && destEl) destEl.value = d.trim().toUpperCase();
+      document.querySelectorAll(".route-card").forEach((c) => {
+        c.classList.toggle("active", c.dataset.route === routeStr);
       });
+      updateSummary();
+    }
+
+    document.querySelectorAll(".route-card").forEach((card) => {
+      card.addEventListener("click", () => applyRoute(card.dataset.route));
     });
 
-    document.querySelectorAll(".tariff").forEach((card) => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".tariff").forEach((c) => c.classList.remove("active"));
-        card.classList.add("active");
-        state.tariff = card.dataset.tariff;
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => applyRoute(chip.dataset.route));
+    });
+
+    originEl?.addEventListener("input", updateSummary);
+    destEl?.addEventListener("input", updateSummary);
+
+    document.querySelectorAll(".tariff").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tariff").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tariff = btn.dataset.tariff;
         updateSummary();
       });
     });
@@ -564,87 +554,18 @@
         const delta = Number(deltaStr);
         const minVal = key === "adults" ? 1 : 0;
         state[key] = Math.max(minVal, Math.min(9, state[key] + delta));
-        document.getElementById("adultsVal").textContent = state.adults;
-        document.getElementById("childrenVal").textContent = state.children;
-        document.getElementById("infantsVal").textContent = state.infants;
+        const el = document.getElementById(`${key}Val`);
+        if (el) el.textContent = String(state[key]);
         updateSummary();
       });
     });
 
-    [originEl, destEl].forEach((el) => el.addEventListener("input", updateSummary));
-
-    document.getElementById("submitBtn").addEventListener("click", () => {
-      const origin = originEl.value.trim();
-      const destination = destEl.value.trim();
-      const date = dateEl.value;
-      const returnDate = returnEl.value;
-      const phone = phoneEl.value.trim();
-      const digits = phone.replace(/\D/g, "");
-
-      if (!origin || !destination) {
-        errorBox.textContent = "Qayerdan va qayerga shaharlarni kiriting.";
-        return;
-      }
-      if (!date) {
-        errorBox.textContent = "Uchish sanasini tanlang.";
-        return;
-      }
-      if (state.tripType === "Borib-kelish" && (!returnDate || returnDate < date)) {
-        errorBox.textContent = "Qaytish sanasi uchish sanasidan keyin bo‘lishi kerak.";
-        return;
-      }
-      if (digits.length < 7) {
-        errorBox.textContent = "To‘g‘ri telefon raqam kiriting.";
-        return;
-      }
-
-      errorBox.textContent = "";
-      const dateFormatted = state.tripType === "Borib-kelish" && returnDate
-        ? `${date} ➔ ${returnDate}`
-        : date;
-
-      const payload = {
-        trip_type: state.tripType,
-        origin,
-        destination,
-        date: dateFormatted,
-        tariff: state.tariff,
-        passengers: formatPassengers(),
-        phone,
-      };
-
-      if (tg) {
-        tg.HapticFeedback?.notificationOccurred("success");
-        tg.sendData(JSON.stringify(payload));
-      } else {
-        alert("Preview payload:\n" + JSON.stringify(payload, null, 2));
-      }
-    });
-
-updateSummary();
-  </script>
-  <script>
-    const TP_MARKER = "676454";
-
-    if (typeof tg !== "undefined" && tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    document.querySelectorAll(".route-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const originEl = document.getElementById("origin");
-        const destEl = document.getElementById("destination");
-        if (originEl) originEl.value = btn.dataset.origin;
-        if (destEl) destEl.value = btn.dataset.dest;
-      });
-    });
-function getFormPayload() {
-      const originVal = document.getElementById("origin")?.value?.trim() || "TAS";
-      const destVal = document.getElementById("destination")?.value?.trim() || "IST";
-      const dateVal = document.getElementById("date")?.value || "";
-      const returnDateVal = document.getElementById("returnDate")?.value || "";
-      const phoneVal = document.getElementById("phone")?.value?.trim() || "";
+    function getFormPayload() {
+      const originVal = (originEl?.value || "TAS").trim().toUpperCase();
+      const destVal = (destEl?.value || "IST").trim().toUpperCase();
+      const dateVal = dateEl?.value || "";
+      const returnDateVal = state.tripType === "Borib-kelish" ? (returnEl?.value || "") : "";
+      const phoneVal = (phoneEl?.value || "").trim();
 
       return {
         action: "operator_booking",
@@ -652,11 +573,11 @@ function getFormPayload() {
         destination: destVal,
         date: returnDateVal ? `${dateVal} ➔ ${returnDateVal}` : dateVal,
         returnDate: returnDateVal,
-        tripType: typeof state !== "undefined" ? state.tripType : "Bir tomonga",
-        tariff: typeof state !== "undefined" ? state.tariff : "Ekonom (Bagajli)",
-        adults: typeof state !== "undefined" ? state.adults : 1,
-        children: typeof state !== "undefined" ? state.children : 0,
-        infants: typeof state !== "undefined" ? state.infants : 0,
+        tripType: state.tripType,
+        tariff: state.tariff,
+        adults: state.adults,
+        children: state.children,
+        infants: state.infants,
         phone: phoneVal
       };
     }
@@ -667,49 +588,43 @@ function getFormPayload() {
       const ddmm = parts.length === 3 ? `${parts[2]}${parts[1]}` : "";
       const orig = (data.origin || "TAS").slice(0, 3).toUpperCase();
       const dest = (data.destination || "IST").slice(0, 3).toUpperCase();
-      const userId = window.tg?.initDataUnsafe?.user?.id || "guest";
+      const userId = tg?.initDataUnsafe?.user?.id || "guest";
 
       const url = new URL(`https://www.aviasales.com/search/${orig}${ddmm}${dest}1`);
-      if (typeof TP_MARKER !== "undefined" && TP_MARKER && TP_MARKER !== "676454") {
+      if (TP_MARKER) {
         url.searchParams.set("marker", TP_MARKER);
       }
       url.searchParams.set("sub_id", `miniapp_${userId}`);
       return url.toString();
     }
 
-    const btnOnline = document.getElementById("btn-online-prices");
-    const btnOperator = document.getElementById("btn-operator");
+    document.getElementById("btn-online-prices")?.addEventListener("click", () => {
+      const data = getFormPayload();
+      const url = buildAviasalesUrl(data);
+      if (tg?.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    });
 
-    if (btnOnline) {
-      btnOnline.addEventListener("click", () => {
-        const data = getFormPayload();
-        const url = buildAviasalesUrl(data);
-        if (window.Telegram?.WebApp?.openLink) {
-          window.Telegram.WebApp.openLink(url);
-        } else {
-          window.open(url, "_blank");
-        }
-      });
-    }
+    document.getElementById("btn-operator")?.addEventListener("click", () => {
+      const data = getFormPayload();
+      if (!data.phone) {
+        if (errorBox) errorBox.textContent = "Iltimos, telefon raqamingizni kiriting.";
+        if (tg?.showAlert) tg.showAlert("Iltimos, telefon raqamingizni kiriting.");
+        return;
+      }
+      if (errorBox) errorBox.textContent = "";
 
-    if (btnOperator) {
-      btnOperator.addEventListener("click", () => {
-        const data = getFormPayload();
-        if (!data.phone) {
-          if (window.Telegram?.WebApp?.showAlert) {
-            window.Telegram.WebApp.showAlert("Iltimos, telefon raqamingizni kiriting.");
-          } else {
-            alert("Iltimos, telefon raqamingizni kiriting.");
-          }
-          return;
-        }
-        if (window.Telegram?.WebApp?.sendData) {
-          window.Telegram.WebApp.sendData(JSON.stringify(data));
-        } else {
-          alert("Telegram WebApp ichida oching: " + JSON.stringify(data));
-        }
-      });
-    }
+      if (tg?.sendData) {
+        tg.sendData(JSON.stringify(data));
+      } else {
+        alert("Telegram WebApp ichida oching: " + JSON.stringify(data));
+      }
+    });
+
+    updateSummary();
   </script>
 </body>
 </html>
