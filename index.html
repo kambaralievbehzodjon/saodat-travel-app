@@ -332,7 +332,7 @@
   font-weight: 600;
   font-size: 13px;
 }    
-  </style>
+</style>
 </head>
 <body>
   <div class="app">
@@ -345,29 +345,45 @@
         Yo‘nalish va tarifni tanlang — operatorimiz eng maqbul reysni yuboradi.
       </div>
     </div>
-<div class="route-grid">
-  <div class="route-card" data-route="TAS-IST">
-    <img src="assets/tashkent.jpg" alt="Toshkent" loading="lazy" onerror="this.style.display='none'">
-    <div class="route-label">Toshkent ↔ Istanbul (TAS–IST)</div>
-  </div>
-  <div class="route-card" data-route="TAS-ICN">
-    <img src="assets/seoul.jpg" alt="Seul" loading="lazy" onerror="this.style.display='none'">
-    <div class="route-label">Toshkent ↔ Seul (TAS–ICN)</div>
-  </div>
-  <div class="route-card" data-route="TAS-DXB">
-    <img src="assets/dubai.jpg" alt="Dubay" loading="lazy" onerror="this.style.display='none'">
-    <div class="route-label">Toshkent ↔ Dubay (TAS–DXB)</div>
-  </div>
-  <div class="route-card" data-route="IST-TAS">
-    <img src="assets/istanbul.jpg" alt="Istanbul" loading="lazy" onerror="this.style.display='none'">
-    <div class="route-label">Istanbul → Toshkent (IST–TAS)</div>
-  </div>
-</div>
-      <div class="chips">
-        <button type="button" class="chip" data-route="Toshkent|Seul (Incheon)">Toshkent → Seul</button>
-        <button type="button" class="chip" data-route="Toshkent|Istanbul">Toshkent → Istanbul</button>
-        <button type="button" class="chip" data-route="Toshkent|Dubay">Toshkent → Dubay</button>
-        <button type="button" class="chip" data-route="Toshkent|Moskva">Toshkent → Moskva</button>
+
+    <div class="card">
+      <div class="section-title">Yo‘nalish</div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="origin">Qayerdan</label>
+          <input id="origin" class="input" type="text" placeholder="TAS" value="TAS" />
+        </div>
+        <div class="field">
+          <label for="destination">Qayerga</label>
+          <input id="destination" class="input" type="text" placeholder="IST" value="IST" />
+        </div>
+      </div>
+
+      <div class="route-grid">
+        <div class="route-card" data-route="TAS-IST">
+          <img src="assets/tashkent.jpg" alt="Toshkent" loading="lazy" onerror="this.style.display='none'">
+          <div class="route-label">Toshkent ↔ Istanbul (TAS–IST)</div>
+        </div>
+        <div class="route-card" data-route="TAS-ICN">
+          <img src="assets/seoul.jpg" alt="Seul" loading="lazy" onerror="this.style.display='none'">
+          <div class="route-label">Toshkent ↔ Seul (TAS–ICN)</div>
+        </div>
+        <div class="route-card" data-route="TAS-DXB">
+          <img src="assets/dubai.jpg" alt="Dubay" loading="lazy" onerror="this.style.display='none'">
+          <div class="route-label">Toshkent ↔ Dubay (TAS–DXB)</div>
+        </div>
+        <div class="route-card" data-route="IST-TAS">
+          <img src="assets/istanbul.jpg" alt="Istanbul" loading="lazy" onerror="this.style.display='none'">
+          <div class="route-label">Istanbul → Toshkent (IST–TAS)</div>
+        </div>
+      </div>
+
+      <div class="chips" style="margin-top:10px;">
+        <button type="button" class="chip" data-route="TAS-ICN">Toshkent → Seul</button>
+        <button type="button" class="chip" data-route="TAS-IST">Toshkent → Istanbul</button>
+        <button type="button" class="chip" data-route="TAS-DXB">Toshkent → Dubay</button>
+        <button type="button" class="chip" data-route="TAS-MOW">Toshkent → Moskva</button>
       </div>
     </div>
 
@@ -443,12 +459,15 @@
   </div>
 
   <div class="sticky-bar">
-    <div class="sticky-inner">
-      <div class="summary-mini">
-        <strong id="miniRoute">Toshkent → ?</strong>
+    <div class="sticky-inner" style="flex-direction:column; gap:8px;">
+      <div class="summary-mini" style="width:100%;">
+        <strong id="miniRoute">TAS → IST</strong>
         <span id="miniMeta">Ekonom · 1 yo‘lovchi</span>
       </div>
-      <button type="button" class="submit-btn" id="submitBtn">Yuborish</button>
+      <div style="display:flex; gap:8px; width:100%;">
+        <button type="button" class="submit-btn" id="btn-online-prices" style="flex:1;">O‘zim narx ko‘raman</button>
+        <button type="button" class="submit-btn" id="btn-operator" style="flex:1;">Operator bilan bron</button>
+      </div>
     </div>
   </div>
 
